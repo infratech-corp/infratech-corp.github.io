@@ -70,7 +70,7 @@ h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.012em}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 .hero-actions .btn{padding-inline:20px;white-space:nowrap}
 /* Journey: a scroll-driven ride from concept to handover */
-.journey{--travel:3200px;background:var(--deep);color:#fff;height:calc(100vh - var(--header-h) + var(--travel));height:calc(100svh - var(--header-h) + var(--travel))}
+.journey{--travel:3900px;background:var(--deep);color:#fff;height:calc(100vh - var(--header-h) + var(--travel));height:calc(100svh - var(--header-h) + var(--travel))}
 .journey-pin{position:sticky;top:var(--header-h);height:calc(100vh - var(--header-h));height:calc(100svh - var(--header-h));display:grid;grid-template-rows:minmax(0,1fr) auto auto;overflow:hidden}
 .scene{position:relative;min-height:0}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
@@ -104,7 +104,6 @@ h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.012em}
 .lamp{fill:var(--deep);stroke:#dfe8f1;stroke-width:2.5;transition:fill .2s}
 .stop.on .lamp{fill:var(--orange);stroke:#fff}
 .stop text{fill:#fff;font-family:inherit;text-anchor:middle}
-.stop .sn{fill:var(--sky);font-size:14px;font-weight:550}
 .stop .st{font-size:19px;font-weight:700;font-stretch:115%}
 .mast-head{fill:var(--deep);stroke:var(--sky);stroke-width:1.5}
 .bogie{fill:#2b425e}
@@ -131,13 +130,12 @@ h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.012em}
 .jp-links a+a{color:var(--sky)}
 .progress{height:4px;background:rgba(255,255,255,.2)}
 .progress i{display:block;height:100%;width:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
-.stations{display:grid;grid-template-columns:repeat(5,1fr)}
+.stations{display:grid;grid-template-columns:repeat(6,1fr)}
 .stations a{display:block;height:100%;padding:12px 10px 18px;text-align:center;text-decoration:none;color:#fff;opacity:.62;transition:opacity .15s,background .15s}
 .stations a:hover{opacity:1;background:rgba(255,255,255,.06)}
 .stations a.on{opacity:1}
-.stations .n{display:block;font-size:.8rem;font-weight:550;color:var(--sky);font-variant-numeric:tabular-nums}
-.stations a.on .n{color:#f2b98f}
-.stations .t{display:block;font-stretch:115%;font-weight:700;font-size:clamp(.82rem,1.25vw,1.08rem);line-height:1.2;margin-top:1px}
+.stations a.on .t{color:#f2b98f}
+.stations .t{display:block;font-stretch:112%;font-weight:700;font-size:clamp(.78rem,1.05vw,1rem);line-height:1.2}
 .no-js .journey{display:none}
 @media (prefers-reduced-motion:reduce){.journey{display:none}}
 
@@ -147,7 +145,6 @@ h3{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.15;letter-spacing:-.012em}
 .phase{position:relative;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);gap:clamp(20px,3vw,48px);padding:0 0 clamp(36px,4.5vw,60px) 56px}
 .phase:last-child{padding-bottom:0}
 .phase::before{content:"";position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid var(--navy)}
-.phase .n{display:block;font-size:.9rem;font-weight:600;color:var(--orange-ink);margin-bottom:4px}
 .phase p{color:#39495d}
 .phase .edge{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--rule)}
 .phase .edge strong{display:block;color:var(--navy);font-weight:700;margin-bottom:4px}
@@ -276,18 +273,18 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 2
 }
 @media (max-width:640px){
   body{font-size:16px}
-  .journey{--travel:2600px}
+  .journey{--travel:3150px}
   .journey-pin{grid-template-rows:minmax(0,1fr) auto auto}
   .journey-pin .journey-panel{grid-row:1;grid-template-columns:1fr;align-content:center;min-height:0}
   .journey-pin .scene{grid-row:2;height:84vw;max-height:52vh}
   .jp-h{font-size:1.9rem}
   .tag text{font-size:21px}
-  .stop .sn{font-size:17px}
   .stop .st{font-size:23px}
   .jp-links{grid-auto-flow:column;justify-content:start;gap:18px}
   .stations a{padding:10px 2px 14px}
-  .stations .t{display:none}
-  .stations .n{font-size:.78rem}
+  .stations .t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stations a::before{content:"";display:block;width:10px;height:10px;margin:2px auto 0;border-radius:50%;border:2px solid #fff}
+  .stations a.on::before{background:var(--orange);border-color:var(--orange)}
   .tools,.outcomes,.contact-lines{grid-template-columns:1fr}
   .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .roster-btn{flex-direction:column;align-items:flex-start;gap:8px;padding:10px 10px 14px}

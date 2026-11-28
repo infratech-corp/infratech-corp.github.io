@@ -52,13 +52,14 @@
   var NS='http://www.w3.org/2000/svg';
   function el(name,attrs,parent,text){var e=document.createElementNS(NS,name);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text)e.textContent=text;parent.appendChild(e);return e;}
 
-  var START=300,END=5000,H=460;
+  var START=300,END=6100,H=460;
   var STOPS=[
-    {x:600,t:'Strategic Advisory',s:'Evaluate alternatives and establish the business case, financing solutions and funding strategy, so the program starts on the right footing.'},
+    {x:600,t:'Strategic Advisory',s:'We rigorously evaluate alternatives and establish a defensible business case, financing solutions, and funding strategy, so every program starts on solid footing.'},
     {x:1700,t:'Planning and Program Management',s:'Establish the program scope, delivery objectives, governance structure, and execution strategy.'},
-    {x:2800,t:'Engineering and Design',s:'Develop coordinated multidiscipline designs, supported by independent technical review and constructability assessment.'},
-    {x:3900,t:'Construction',s:'Provide construction management, quality assurance and safety oversight, with regular cost and schedule reporting to the owner.'},
-    {x:5000,t:'Handover',s:'Complete commissioning, testing and closeout, and deliver as-built models and asset data to support operations and maintenance.'}
+    {x:2800,t:'Project Controls and Claims Management',s:'Establish rigorous cost, schedule, estimating, risk, and change controls that give owners a clear and defensible view of program performance.'},
+    {x:3900,t:'Engineering and Design',s:'We deliver coordinated multidiscipline designs, backed by independent technical review and constructability assessment, so designs are buildable and sound before construction begins.'},
+    {x:5000,t:'Construction',s:'Provide construction management, quality assurance and safety oversight, with regular cost and schedule reporting to the owner.'},
+    {x:6100,t:'Handover',s:'Complete commissioning, testing and closeout, and deliver as-built models and asset data to support operations and maintenance.'}
   ];
   var INTRO={n:$('jp-n').textContent,h:$('jp-h').textContent,s:$('jp-text').textContent,l:$('jp-link').textContent};
 
@@ -69,13 +70,17 @@
     el('path',{'class':'ln',d:'M'+(x-112)+' 323V258M'+(x+112)+' 323V258'},g);
     el('path',{'class':'roof',d:'M'+(x-156)+' 256H'+(x+156)},g);
     el('circle',{'class':'lamp',cx:x,cy:236,r:7},g);
-    el('text',{'class':'sn',x:x,y:190},g,'Phase '+(i+1));
-    el('text',{'class':'st',x:x,y:214},g,st.t);
+    if(st.t.length>24){
+      var ws=st.t.split(' '),cut=1,bd=1e9;
+      for(var k=1;k<ws.length;k++){var dd=Math.abs(ws.slice(0,k).join(' ').length-st.t.length/2);if(dd<bd){bd=dd;cut=k;}}
+      el('text',{'class':'st',x:x,y:188},g,ws.slice(0,cut).join(' '));
+      el('text',{'class':'st',x:x,y:214},g,ws.slice(cut).join(' '));
+    }else el('text',{'class':'st',x:x,y:214},g,st.t);
     return g;
   });
   // catenary poles (none inside the tunnel)
   var poles=$('poles'),d='';
-  for(var x=-880;x<=5200;x+=220){if(x>4130&&x<4600)continue;d+='M'+x+' 330V254M'+x+' 262H'+(x+24);}
+  for(var x=-880;x<=6300;x+=220){if(x>4130&&x<4600)continue;d+='M'+x+' 330V254M'+x+' 262H'+(x+24);}
   el('path',{d:d},poles);
   // bridge hangers
   d='';
@@ -150,7 +155,7 @@
       current=idx;
       navLinks.forEach(function(a,i){a.classList.toggle('on',i===idx);});
       if(idx<0){jn.textContent=INTRO.n;jh.textContent=INTRO.h;jt.textContent=INTRO.s;jl.textContent=INTRO.l;jl.setAttribute('href','approach.html');}
-      else{jn.textContent='Phase '+(idx+1)+' of 5';jh.textContent=STOPS[idx].t;jt.textContent=STOPS[idx].s;jl.textContent='Phase '+(idx+1)+' in detail';jl.setAttribute('href','approach.html#phase-'+(idx+1));}
+      else{jn.textContent='Stop '+(idx+1)+' of '+STOPS.length;jh.textContent=STOPS[idx].t;jt.textContent=STOPS[idx].s;jl.textContent='Read this in detail';jl.setAttribute('href','approach.html#phase-'+(idx+1));}
     }
   }
   function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(draw);}}
