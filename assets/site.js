@@ -59,7 +59,7 @@
     {x:2800,t:'Project Controls and Claims Management',s:'Establish rigorous cost, schedule, estimating, risk, and change controls that give owners a clear and defensible view of program performance.'},
     {x:3900,t:'Engineering and Design',s:'We deliver coordinated multidiscipline designs, backed by independent technical review and constructability assessment, so designs are buildable and sound before construction begins.'},
     {x:5000,t:'Construction',s:'Provide construction management, quality assurance and safety oversight, with regular cost and schedule reporting to the owner.'},
-    {x:6100,t:'Handover',s:'Complete commissioning, testing and closeout, and deliver as-built models and asset data to support operations and maintenance.'}
+    {x:6100,t:'Operations',s:'Complete commissioning, testing and closeout, and deliver as-built models and asset data to support operations and maintenance.'}
   ];
   var INTRO={n:$('jp-n').textContent,h:$('jp-h').textContent,s:$('jp-text').textContent,l:$('jp-link').textContent};
 
